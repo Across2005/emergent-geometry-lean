@@ -44,6 +44,34 @@ No declaration in this repository is a consequence of those results, and none of
 - Family 265, "Area laws and tensor networks for two-dimensional gapped systems" (2026-09-24): an area law and a PEPS bond-dimension bound, with, as of 2027-01-01, no Lean formalization listed in OpenAI's `lean/docs` catalogue (no `265.md`), so `axiom area_law` stays class C. It is nonetheless the closest published formal statement to the area law and to the bond-dimension bound used in Lemma D0, and it is cited in the manuscript as a preprint.
 - Family 390, "Failure of weak and strong cosmic censorship in vacuum" (2026-12-30, Lean-formalized): the declarations here use the thermal time hypothesis, the area law and the modular structure, and assume neither the hiding of singularities nor global hyperbolicity of the classical geometry; the failure of cosmic censorship therefore does not bear on any declaration in this file. The same family's construction near empty anti-de Sitter data is compatible with the manuscript's open covariance conjecture and is not a counterexample to it.
 
+## Citation and identifier
+
+The paper of this repository is deposited on aiXiv. The links below are the ones aiXiv itself provides for that record.
+
+- Paper page (aiXiv): https://aixiv.online/abs/2701.00014
+- PDF of the deposited version: https://aixiv.online/pdf/2701.00014v2
+- LaTeX source of the deposited version: https://aixiv.online/src/2701.00014v2
+- BibTeX: https://aixiv.online/bibtex/2701.00014
+- Deposited version: v2; content hash of the deposited LaTeX source: `sha256:c3168a432b9e8f5c9cf37ef5c10b2130b8f234856f8cb898d24fdc847e4bfbd5`
+- Primary category: gr-qc
+
+aiXiv does not expose a DOI field for this record at the time of writing, so the identifier of the deposit is its aiXiv number; the links above are the canonical ones, and the version hash is the immutable evidence of the deposited bytes.
+
+```bibtex
+@misc{zheng2027aixiv270100014,
+  title         = {Dimension, Tensor Factors, and Emergent Geometry: A Deductive Chain of No-Go Constraints and a Conjectural Spacetime-Emergence Program},
+  author        = {Yue Zheng},
+  year          = {2027},
+  eprint        = {2701.00014},
+  archivePrefix = {aiXiv},
+  primaryClass  = {gr-qc},
+  url           = {https://aixiv.online/abs/2701.00014},
+  note          = {aiXiv:2701.00014v2, sha256:c3168a432b9e8f5c…. Code: https://github.com/Across2005/emergent-geometry-lean}
+}
+```
+
+The repository code and the deposited paper are kept in step: the scripts in `verify/` are the ones quoted in the paper, and the Lean file carries the same three-way classification (machine-checked, explicitly labelled placeholder, cited input).
+
 ## Build
 
 Toolchain: Lean 4.36.0 (see `lean-toolchain`). No Mathlib required for the skeleton.
