@@ -1,0 +1,6 @@
+tensor_dim_1D=1 cartesian_dim=n
+LemmaB d1,d2 match; trigamma_at_peak= 0.003183
+peak_f*= 627.3183
+LemmaC d1(100)>0,d1(800)<0; expansion= 72.2334 collapse= -8.8809
+second_deriv_at_peak= -0.000796
+ALL CHECKS PASSED
