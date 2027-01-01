@@ -8,13 +8,30 @@ Author: Yue Zheng (Civil Aviation University of China, Tianjin, China; ORCID 000
 
 This repository contains only the Lean formalization skeleton for the paper above; the manuscript itself is not included.
 
+## Repository layout
+
+- `Emergence.lean` — the Lean skeleton, with every declaration classified (see below).
+- `verify/verify_emergence.py` — symbolic checks of Lemmas B and C (peak, monotonicity).
+- `verify/verify_microcanonical_dimensionless.py` — dimensionless momentum scale, discrete peak lattice, asymptotics.
+- `verify/*.out` — the captured outputs of the two scripts, as deposited.
+- `lean-toolchain` — the pinned toolchain (Lean 4.36.0).
+
+Run the verification from the repository root:
+
+    python verify/verify_emergence.py
+    python verify/verify_microcanonical_dimensionless.py
+
 ## Status disclosure
 
-A (machine-proved nat skeleton): dimension additivity/multiplicativity, tensor-one, clarification. B (sorry): lemmas A-C, contraction, crossover, Lemma D0 (S <= ln chi implies chi >= e^S; with the area law chi >= e^{cA}). C (axiom): Tomita-Takesaki, composite modular, MPS, area law, second law. D (axiom, labelled conjecture): thermal time, reality enumeration, emergent metric, Conjecture C.
+Every declaration in `Emergence.lean` falls into exactly one of three classes.
 
-- A class: self-contained Lean-core proofs (nat / definitional skeleton), machine-checked.
-- B class: `sorry` placeholders with explicit gap notes; not machine-proved.
-- C / D class: `axiom` declarations for cited physical inputs and labelled conjectures; not proofs.
+**Machine-checked (Lean, exit code 0).** The dimension arithmetic of tensor factors: `dim_cart_add`, `dim_tensor_mul`, `dim_pow`, `tensor_one`, and `clarification : 1^n ≠ n` for `n > 1` (Theorem 1 of the paper).
+
+**Placeholders (not proved).** The analytic lemmas and theorems — Lemma A (phase-space volume), Lemma B (peak), Lemma C (monotonicity), Lemma D0 (bond-dimension lower bound), Proposition 4 (contraction), Theorem 3 (modular time relative to a given dynamics) and Theorem 4 (composite modular flow) — are declared as `placeholder_*` with `True` statements and gap notes. **No continuum claim of the paper is represented here as a machine proof.** Mathlib is not available for this project.
+
+**Cited physical inputs and labelled conjectures (axioms, not proofs).** `tomita_takesaki`, `mps_representation`, `area_law`, `second_law`, `thermal_time_postulate`, `reality_enumeration`, `emergent_metric`, `sacred_timeline` (Conjecture C).
+
+The symbolic checks of the paper are done by the scripts in `verify/`, whose outputs are deposited with them.
 
 ## Relation to OpenAI's openai/math releases (checked 2027-01-01)
 
@@ -24,12 +41,11 @@ No declaration in this repository is a consequence of those results, and none of
 
 ### Items checked against this repository
 
-- Family 265, "Area laws and tensor networks for two-dimensional gapped systems" (2026-09-24): an entropy area law for unique ground states of finite-range Hamiltonians plus a PEPS bond-dimension bound. As of 2027-01-01 no Lean formalization for this family is listed in OpenAI's `lean/docs` catalogue (no `265.md`), so `axiom area_law` stays class C. It is nonetheless the closest published formal statement to the area law and to the bond-dimension bound used in Lemma D0, and it is cited in the manuscript as a preprint.
-- Family 390, "Failure of weak and strong cosmic censorship in vacuum" (2026-12-30, Lean-formalized): the declarations here use the thermal time hypothesis, the area law and the modular structure, and assume neither the hiding of singularities nor global hyperbolicity of the classical geometry. The failure of cosmic censorship therefore does not bear on any declaration in this file. The same family's construction near empty anti-de Sitter data (an open set admitting smooth future crossing) is compatible with the manuscript's open covariance conjecture and is not a counterexample to it.
+- Family 265, "Area laws and tensor networks for two-dimensional gapped systems" (2026-09-24): an area law and a PEPS bond-dimension bound, with, as of 2027-01-01, no Lean formalization listed in OpenAI's `lean/docs` catalogue (no `265.md`), so `axiom area_law` stays class C. It is nonetheless the closest published formal statement to the area law and to the bond-dimension bound used in Lemma D0, and it is cited in the manuscript as a preprint.
+- Family 390, "Failure of weak and strong cosmic censorship in vacuum" (2026-12-30, Lean-formalized): the declarations here use the thermal time hypothesis, the area law and the modular structure, and assume neither the hiding of singularities nor global hyperbolicity of the classical geometry; the failure of cosmic censorship therefore does not bear on any declaration in this file. The same family's construction near empty anti-de Sitter data is compatible with the manuscript's open covariance conjecture and is not a counterexample to it.
 
 ## Build
 
 Toolchain: Lean 4.36.0 (see `lean-toolchain`). No Mathlib required for the skeleton.
 
     lean Emergence.lean
-
