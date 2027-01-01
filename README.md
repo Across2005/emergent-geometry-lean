@@ -10,7 +10,7 @@ This repository contains only the Lean formalization skeleton for the paper abov
 
 ## Status disclosure
 
-A (machine-proved nat skeleton): dimension additivity/multiplicativity, tensor-one, clarification. B (sorry): lemmas A-C, contraction, crossover. C (axiom): Tomita-Takesaki, composite modular, MPS, area law, second law. D (axiom, labelled conjecture): thermal time, reality enumeration, emergent metric, Conjecture C.
+A (machine-proved nat skeleton): dimension additivity/multiplicativity, tensor-one, clarification. B (sorry): lemmas A-C, contraction, crossover, Lemma D0 (S <= ln chi implies chi >= e^S; with the area law chi >= e^{cA}). C (axiom): Tomita-Takesaki, composite modular, MPS, area law, second law. D (axiom, labelled conjecture): thermal time, reality enumeration, emergent metric, Conjecture C.
 
 - A class: self-contained Lean-core proofs (nat / definitional skeleton), machine-checked.
 - B class: `sorry` placeholders with explicit gap notes; not machine-proved.
