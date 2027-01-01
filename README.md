@@ -16,6 +16,17 @@ A (machine-proved nat skeleton): dimension additivity/multiplicativity, tensor-o
 - B class: `sorry` placeholders with explicit gap notes; not machine-proved.
 - C / D class: `axiom` declarations for cited physical inputs and labelled conjectures; not proofs.
 
+## Relation to OpenAI's openai/math releases (checked 2027-01-01)
+
+OpenAI maintains a public collection of mathematical manuscripts and Lean formalizations produced by an unnamed internal model (the `openai/math` repository; families are listed in its `CONTENTS.md`, releases in `history.md`). OpenAI states that these are raw research data rather than polished papers, does not submit them to journals, and notes that some unformalized results may contain issues; one family was withdrawn in full on 2026-10-07 after a sign error and 14 further manuscripts were revised. Everything quoted below is therefore cited as an unrefereed preprint with its formalization status stated explicitly.
+
+No declaration in this repository is a consequence of those results, and none of them is imported here as a proof.
+
+### Items checked against this repository
+
+- Family 265, "Area laws and tensor networks for two-dimensional gapped systems" (2026-09-24): an entropy area law for unique ground states of finite-range Hamiltonians plus a PEPS bond-dimension bound. No Lean formalization for this family is listed in OpenAI's catalogue (`lean/docs/265.md` is absent), so `axiom area_law` stays class C. It is nonetheless the closest published formal statement to the area law and to the bond-dimension bound used in Lemma D0, and it is cited in the manuscript as a preprint.
+- Family 390, "Failure of weak and strong cosmic censorship in vacuum" (2026-12-30, Lean-formalized): the declarations here use the thermal time hypothesis, the area law and the modular structure, and assume neither the hiding of singularities nor global hyperbolicity of the classical geometry. The failure of cosmic censorship therefore does not bear on any declaration in this file. The same family's construction near empty anti-de Sitter data (an open set admitting smooth future crossing) is compatible with the manuscript's open covariance conjecture and is not a counterexample to it.
+
 ## Build
 
 Toolchain: Lean 4.36.0 (see `lean-toolchain`). No Mathlib required for the skeleton.
