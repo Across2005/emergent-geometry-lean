@@ -3,6 +3,7 @@
 -- Class disclosure: A (machine-proved nat skeleton): dimension additivity/multiplicativity, tensor-one, clarification. B (sorry): lemmas A-C, contraction, crossover, Lemma D0 bond-dimension lower bound. C (axiom): Tomita-Takesaki, composite modular, MPS, area law, second law. D (axiom, labelled conjecture): thermal time, reality enumeration, emergent metric, Conjecture C.
 -- A = machine-proved (Lean core, nat skeleton); B = sorry with gap notes (NOT proved); C/D = axiom (NOT proved).
 -- Compiled with lean-4.36.0. Updated 2027-01-01 (v16/v17 lemmas). Manuscript text is NOT included in this repository.
+-- Relation to OpenAI openai/math releases: see README.md (checked 2027-01-01). No declaration here depends on or imports those results; the area law stays class C because the corresponding OpenAI area-law family carries no listed Lean formalization.
 def dim (n : Nat) : Nat := n
 theorem dim_cart_add (n m : Nat) : dim (n + m) = dim n + dim m := rfl
 theorem dim_tensor_mul (a b : Nat) : dim (a * b) = dim a * dim b := rfl
