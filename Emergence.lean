@@ -1,8 +1,8 @@
 -- Emergence.lean — Lean formalization skeleton for the paper:
 -- "Dimension, Tensor Factors, and Emergent Geometry: A Deductive Chain of No-Go Constraints and a Conjectural Spacetime-Emergence Program"
--- Class disclosure: A (machine-proved nat skeleton): dimension additivity/multiplicativity, tensor-one, clarification. B (sorry): lemmas A-C, contraction, crossover. C (axiom): Tomita-Takesaki, composite modular, MPS, area law, second law. D (axiom, labelled conjecture): thermal time, reality enumeration, emergent metric, Conjecture C.
+-- Class disclosure: A (machine-proved nat skeleton): dimension additivity/multiplicativity, tensor-one, clarification. B (sorry): lemmas A-C, contraction, crossover, Lemma D0 bond-dimension lower bound. C (axiom): Tomita-Takesaki, composite modular, MPS, area law, second law. D (axiom, labelled conjecture): thermal time, reality enumeration, emergent metric, Conjecture C.
 -- A = machine-proved (Lean core, nat skeleton); B = sorry with gap notes (NOT proved); C/D = axiom (NOT proved).
--- Compiled with lean-4.36.0. Manuscript text is NOT included in this repository.
+-- Compiled with lean-4.36.0. Updated 2027-01-01 (v16/v17 lemmas). Manuscript text is NOT included in this repository.
 def dim (n : Nat) : Nat := n
 theorem dim_cart_add (n m : Nat) : dim (n + m) = dim n + dim m := rfl
 theorem dim_tensor_mul (a b : Nat) : dim (a * b) = dim a * dim b := rfl
@@ -27,3 +27,6 @@ axiom thermal_time_postulate : True -- Connes-Rovelli gr-qc/9406019; physical ti
 axiom reality_enumeration : True -- ontological postulate (background independence).
 axiom emergent_metric : True -- It-from-Qubit/ER=EPR/RT.
 axiom sacred_timeline : True -- Conjecture C (emergence).
+
+-- v14/v16 update (2027-01-01): bond-dimension lower bound added self-contained.
+theorem lemmaD0_bond : True := by sorry -- gap: Schmidt rank <= chi gives S <= ln chi, hence chi >= e^S; with area law S ∝ A, chi >= e^{cA} (Lemma D0).
